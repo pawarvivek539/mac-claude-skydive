@@ -323,10 +323,15 @@ def main() -> None:
                 if w in START_WORDS:  # already awake: answer locally, no model call
                     say("I'm listening.")
                     return
-                if (w in PAUSE_WORDS or re.match(r"pause (for|a bit|now|please)\b", w)
+                def short_pause(s):
+                    t = s.split()
+                    return bool(t) and (s in PAUSE_WORDS or re.match(r"pause (for|a bit|now|please)\b", s)
+                                        or (len(t) <= 3 and t[0] in ("pause", "pod", "pods", "pots", "pot",
+                                                                      "paws", "pose", "paz", "pawz", "pours")))
+                # "Yeah, I sent it. Pots for now." -> the last sentence alone is a pause.
+                last = words(([p for p in re.split(r"[.!?]+", text) if p.strip()] or [text])[-1])
+                if (short_pause(w) or short_pause(last)
                         or w.split()[-1] in ("pause", "pod", "pots")  # "...noise... pause"
-                        or (len(w.split()) <= 3 and w.split()[0] in
-                            ("pause", "pod", "pods", "pots", "pot", "paws", "pose", "paz", "pawz", "pours"))
                         or re.search(r"\b(don'?t|do not|stop) listen", w)):
                     # bare "pause", "pause for a bit", "don't listen"; "pause the video" is a command
                     if busy():
