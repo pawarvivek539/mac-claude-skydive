@@ -7,10 +7,11 @@ A hands-free voice agent for macOS, powered by Claude. Just say what you want (o
 | Control | What it does |
 |---|---|
 | Just talk (hands-free, on by default) | Everything you say is a command; it acts when you stop speaking. Filler ("hmm", "okay") and looping music transcripts are ignored. |
-| Say **"Claude, …"** while it's working | Drop the current task and do the new one. Anything else said mid-task is ignored. |
+| Say **"Claude, …"** while it's working | Drop the current task and do the new one. Anything else said mid-task is ignored, except pause and stop. |
 | Say **pause** | Mid-task: stop the task and listen for your next instruction. Idle: stop listening (also "pause for a bit", "don't listen"). |
 | Say **start** (on its own) | Wake it after an idle pause. |
 | Say **stop** | Cancel the current task. |
+| Say **"Stop (this work and listen), …"** while it's working | Cancel the task and run the new instruction right away ("stop, open Notes"). "Hold on, …" works too. |
 | Hold Right ⌥ | Talk. Release to send. |
 | Hold Right ⌥ while it's working | Interrupt it and give a new instruction ("no, use Chrome"). |
 | Esc Esc | Stop. |

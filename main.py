@@ -13,6 +13,9 @@ import sys
 import threading
 import time
 
+INTERRUPT_RE = (r"^\W*(?:stop|hold on|hang on)\b"
+                r"(?:\s+(?:this|the|that|your|what you'?re))?(?:\s+(?:work|task|it|that|this|doing))?"
+                r"[\s,.!]*(?:and\s+)?(?:listen(?:\s+to\s+(?:me|my\s+\w+))?)?[\s,.!]*(.*)$")
 PAUSE_WORDS = ("pause", "pod", "pods", "pots", "paz", "pawz", "paws", "pose", "pours", "pauses", "paused", "pass", "stop listening", "go to sleep", "sleep now", "pause listening", "pause for now")
 START_WORDS = ("start listening", "wake up", "resume", "start")
 # Hands-free acts only on sentences that start with a wake word ("Claude, open Safari"),
@@ -261,8 +264,19 @@ def main() -> None:
                     w2 = tail if head in WAKE_WORDS and tail else w
                     said_claude = re.search(r"\b(?:claude|claud|clawed|clyde)\b", text, re.I)
                     if w2 not in PAUSE_WORDS + ("stop", "cancel", "never mind") and not said_claude:
-                        print(f"\n·  (ignored while working) {text}")
-                        return
+                        # "Stop this work and listen to my prompt. Open Notes." mid-task:
+                        # drop the task; whatever follows the stop phrase is the new command.
+                        mi = re.match(INTERRUPT_RE, text, re.I | re.S)
+                        if not mi:
+                            print(f"\n·  (ignored while working) {text}")
+                            return
+                        abort.set()
+                        chime("Pop")
+                        rest = mi.group(1).strip(" ,.")
+                        if len(words(rest).split()) < 2:
+                            say("Stopped. I'm listening.", "stopped")
+                            return
+                        text, w = rest, words(rest)
                     if said_claude and w2 not in PAUSE_WORDS + ("stop", "cancel", "never mind"):
                         # "Claude" mid-task: drop the current task right there and take
                         # what follows as the new command (bare "Claude" = just listen).
