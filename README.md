@@ -1,6 +1,6 @@
-# Mac voice agent
+# Mac Claude Skydive
 
-Hold **Right Option (⌥)**, say what you want, and release the key. The agent then does it on your Mac: it opens apps, clicks, types, fills in forms and moves between apps. When it's done, it speaks a one-line reply.
+A hands-free voice agent for macOS, powered by Claude. Just say what you want (or hold **Right Option (⌥)** to talk). The agent then does it on your Mac: it opens apps, clicks, types, fills in forms and moves between apps. When it's done, it speaks a one-line reply.
 
 | Control | What it does |
 |---|---|
@@ -32,8 +32,16 @@ By default the agent runs on **the Claude Code login you already have**, so you 
 | Claude Code login | You use Claude Code (Pro, Max, Team or Enterprise). This is the default. | `--backend claude-code` |
 | Anthropic API key | You have an API key and want fast mode and the native computer-use tool | `--backend api` |
 
+## Requirements
+
+- macOS on Apple Silicon (M1 or later). Speech to text uses MLX.
+- Python 3.11 or later
+- [Claude Code](https://claude.com/claude-code) CLI, signed in (or an `ANTHROPIC_API_KEY` for the API backend)
+- About 2 GB of free disk space for the Whisper speech model
+
 ## Setup (once)
 
+0. **Install.** `git clone https://github.com/pawarvivek539/mac-claude-skydive && cd mac-claude-skydive && ./setup.sh`
 1. **Claude Code signed in.** If `claude` works in your terminal, you're set. The API backend needs `ANTHROPIC_API_KEY` instead.
 2. **Permissions.** Open System Settings → Privacy & Security and allow the app you run the agent from (Terminal.app is recommended) under each of these: **Microphone**, **Screen Recording**, **Accessibility** and **Input Monitoring**. Then quit and reopen that app.
 3. **Run it.** `./run.sh`. The first run downloads the speech model (about 1.6 GB, once).
@@ -55,7 +63,7 @@ By default the agent runs on **the Claude Code login you already have**, so you 
 ## Why it's fast
 
 - **Speech to text runs on your Mac.** Whisper large-v3-turbo runs on Apple Silicon through MLX. A short command takes well under a second.
-- **Commands before clicks.** The agent prefers `run_shell` and `run_applescript`, for example `open -a Safari`, AppleScript for tabs and Notes, and `mdfind` to search files. Each of these is much faster than finding a button on screen and clicking it. It falls back to screenshots and clicks only for what scripts can't reach.
+- **Commands before clicks.** The agent prefers shell and AppleScript (the Bash tool with the Claude Code backend; `run_shell` and `run_applescript` with the API backend), for example `open -a Safari`, AppleScript for tabs and Notes, and `mdfind` to search files. Each of these is much faster than finding a button on screen and clicking it. It falls back to screenshots and clicks only for what scripts can't reach.
 - **Low effort by default,** so Claude takes fewer, more decisive steps. With the API backend, Claude Opus 5.5 also runs in fast mode (`speed="fast"`, up to about 2.5× faster output) and switches to standard speed on its own if fast mode hits its rate limit.
 - **One warm session.** The Claude Code backend starts once, so a command doesn't wait about 2 s for startup. Its action tools take `screenshot_after`, so Claude can act and look in one round trip.
 - **Small screenshots, several actions per turn.** Screenshots are 1280-px JPEGs, about 80 KB each. One model turn can carry several actions (click, type, Return).
@@ -73,7 +81,16 @@ By default the agent runs on **the Claude Code login you already have**, so you 
 - **Claude Code backend:** usage comes out of your Claude Code plan's limits, with no separate bill.
 - **API backend:** each step sends a screenshot (about 1,400 image tokens) plus the history, with most of it served from cache. Fast mode costs 2× the standard Opus 5.5 rates ($8 / $40 per million input / output tokens vs $4 / $20). Use `--no-fast` to halve that.
 
+## Troubleshooting
+
+- **It can't hear you, or clicks do nothing.** Re-check Microphone, Accessibility, Input Monitoring and Screen Recording for the app you launched it from, then quit and reopen that app.
+- **`.venv/bin/python: no such file`.** Run `./setup.sh` first.
+- **`claude: command not found`.** Install Claude Code, or use `--backend api`.
+- **Try it without a mic.** Run `./run.sh --text` to type commands instead.
+
 ## Files
+
+- `setup.sh`: one-time install (checks requirements, creates .venv, installs dependencies)
 
 - `main.py`: talk key, Esc-Esc stop, interrupt handling, permission check
 - `voice.py`: microphone recording, mlx-whisper speech to text, spoken replies with `say`
@@ -85,3 +102,7 @@ By default the agent runs on **the Claude Code login you already have**, so you 
 - `overlay.py`: the overlay window (a separate process, so it can't freeze the agent)
 - `overlay_client.py`: sends drawing commands to the overlay
 - `computer.py`: screenshots, coordinate scaling (Retina → screenshot → points), mouse and keyboard
+
+## License
+
+MIT. See [LICENSE](LICENSE).
