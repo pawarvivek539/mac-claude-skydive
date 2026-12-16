@@ -2,9 +2,15 @@
 
 A hands-free voice agent for macOS, powered by Claude. Just say what you want (or hold **Right Option (⌥)** to talk). The agent then does it on your Mac: it opens apps, clicks, types, fills in forms and moves between apps. When it's done, it speaks a one-line reply.
 
+> Unofficial hobby project. Not affiliated with, or endorsed by, Anthropic or OpenAI.
+
 | Control | What it does |
 |---|---|
-| Just talk (hands-free, on by default) | It hears you when you stop speaking. Say **pause** to make it stop listening, **start** to wake it, **stop** to cancel the current task. |
+| Just talk (hands-free, on by default) | Everything you say is a command; it acts when you stop speaking. Filler ("hmm", "okay") and looping music transcripts are ignored. |
+| Say **"Claude, …"** while it's working | Drop the current task and do the new one. Anything else said mid-task is ignored. |
+| Say **pause** | Mid-task: stop the task and listen for your next instruction. Idle: stop listening (also "pause for a bit", "don't listen"). |
+| Say **start** (on its own) | Wake it after an idle pause. |
+| Say **stop** | Cancel the current task. |
 | Hold Right ⌥ | Talk. Release to send. |
 | Hold Right ⌥ while it's working | Interrupt it and give a new instruction ("no, use Chrome"). |
 | Esc Esc | Stop. |
@@ -22,6 +28,12 @@ A transparent layer on top of every app shows what the agent is doing. It never 
 - **Drawings that teach.** Ask "where's the Wi-Fi setting?" or "show me how to make a pivot table". Claude circles the button, draws arrows, boxes regions and labels steps, instead of doing the task for you. You can also ask for a color ("circle it in green"). Drawings stay for about 20 seconds and clear when you give the next command.
 
 Turn it off with `--no-overlay`.
+
+## Wake word, memory and drawing
+
+- **Wake word.** `run.sh` starts with `--handsfree --no-wake-word`. To only react to sentences that start with "Claude", remove `--no-wake-word` from `run.sh` (follow-ups within 20 s of a reply then need no wake word). `./run.sh --start-paused` starts asleep until you say "start".
+- **Memory.** The conversation survives restarts for 2 hours (`~/.mac-voice-agent/last_session.json`). Say "reset" to start fresh.
+- **Drawing by hand.** Ask it to draw and it uses real pencil strokes (mouse drags), not pasted images, and colors shapes in with dense strokes instead of a leaky paint bucket. It works in any paint app; [Paintbrush](https://paintbrush.sourceforge.io) (`brew install --cask paintbrush`) gives the smoothest results.
 
 ## How it connects to Claude
 
@@ -74,6 +86,7 @@ By default the agent runs on **the Claude Code login you already have**, so you 
 - **Confirm dialog.** Before anything irreversible or outward-facing (send, post, submit, delete), the agent shows a native dialog. Cancel is the default button and also the answer if you don't respond.
 - **Risky commands.** Shell commands like `rm`, `mv`, `kill`, `git push` and pipe-to-shell need your OK, and so do AppleScripts that delete, send or run shell commands. With the Claude Code backend, a hook shows the dialog; `sudo`, `dd`, `diskutil`, `shutdown` and `reboot` are blocked outright.
 - **Money and passwords.** The agent never moves money or buys anything. It stops and asks you to enter passwords and 2FA codes yourself.
+- **Privacy.** Screenshots of your screen (and a webcam photo, if you ask for one) are sent to Claude to decide the next step. Close windows with anything sensitive before you start.
 - **Your real Mac.** The agent works on your actual computer, not a sandbox. Watch it on anything important. Text on web pages and in emails can try to steer it.
 
 ## Costs

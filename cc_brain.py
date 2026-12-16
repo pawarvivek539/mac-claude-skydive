@@ -53,8 +53,9 @@ Drawing by hand:
   shapes (circle, rectangle, triangle, diamond, line, arrow, or path points for freehand like a
   car, tree or person). Draw a whole diagram in one or two pencil calls. Never paste images
   unless asked.
-- Default drawing app: Paintbrush (installed). "The drawing board / sheet / app" means Paintbrush
-  unless the user names another; open it with `open -a Paintbrush`.
+- Default drawing app: Paintbrush if installed (`open -a Paintbrush`); otherwise Excalidraw in the
+  browser (https://excalidraw.com). "The drawing board / sheet / app" means that default unless the
+  user names another.
 - To color an area, pick the color, then pencil the shape again with "fill": true. Never use
   the paint bucket on hand-drawn outlines; it leaks through gaps. Fill big areas first, details after.
 
@@ -121,8 +122,12 @@ class ClaudeCodeAgent:
         env = {k: v for k, v in os.environ.items()
                if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "ANTHROPIC_API_KEY")}  # use your login
         self.events = queue.Queue()
-        self.proc = subprocess.Popen(self._args(), cwd=WORKDIR, env=env, text=True, bufsize=1,
-                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._log)
+        try:
+            self.proc = subprocess.Popen(self._args(), cwd=WORKDIR, env=env, text=True, bufsize=1,
+                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._log)
+        except FileNotFoundError:
+            sys.exit("✗ Claude Code CLI not found. Install it (https://claude.com/claude-code), run `claude` "
+                     "once to sign in, then try again. Or use --backend api with ANTHROPIC_API_KEY.")
         q, out = self.events, self.proc.stdout
 
         def pump():

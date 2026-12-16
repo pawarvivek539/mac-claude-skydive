@@ -26,6 +26,17 @@ RESET_WORDS = {"reset", "new task", "start over", "clear", "forget that"}
 def check_permissions() -> bool:
     ok = True
     try:
+        import numpy as np
+        import sounddevice as sd
+        sample = sd.rec(int(0.25 * 16000), samplerate=16000, channels=1, dtype="float32", blocking=True)
+        if not np.any(sample):
+            print("✗ Microphone: only silence (permission denied for this terminal app?). "
+                  "System Settings → Privacy & Security → Microphone.")
+            ok = False
+    except Exception as e:
+        print(f"✗ Microphone: can't open an input device ({e}).")
+        ok = False
+    try:
         import Quartz
         if not Quartz.CGPreflightScreenCaptureAccess():
             Quartz.CGRequestScreenCaptureAccess()
