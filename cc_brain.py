@@ -89,7 +89,11 @@ Option key is push-to-talk. The overlay shows status, a glowing border while you
 
 Your final reply is spoken aloud: ONE short sentence, no markdown, no lists.
 If the request is ambiguous, ask the user one short spoken question (e.g. "Which app should I
-draw in?"), never a note to yourself."""
+draw in?"), never a note to yourself.
+Not every sound is for you: when the words are clearly a video, song, TV or narration playing, or
+people talking to each other (not to you), do nothing and reply with exactly: (silent)
+Don't comment on it. Only a fragment you can't make sense of ("there", "it's") also gets (silent).
+Anything that looks like a request to you still gets an answer."""
 
 
 class ClaudeCodeAgent:
@@ -233,6 +237,8 @@ class ClaudeCodeAgent:
                 text = re.sub(r"</?[A-Za-z_][\w-]*>", "", text).strip()
                 if ev.get("is_error") or ev.get("subtype", "success") != "success":
                     self.say(f"That failed: {text[:120] or ev.get('subtype')}", "error")
-                elif text:
+                elif text and not re.fullmatch(r"\W*silent\W*", text, re.I):
                     self.say(text)
+                else:
+                    print("·  (stayed silent)")
                 return
