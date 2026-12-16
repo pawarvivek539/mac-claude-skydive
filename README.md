@@ -57,7 +57,7 @@ If you already use Claude Code, paste the prompt from [SETUP_PROMPT.md](SETUP_PR
 
 ## Setup (once)
 
-0. **Install.** `git clone https://github.com/pawarvivek539/mac-claude-skydive && cd mac-claude-skydive && ./setup.sh`
+0. **Install** (or paste [SETUP_PROMPT.md](SETUP_PROMPT.md) into Claude Code to have it do steps 0–3 for you). `git clone https://github.com/pawarvivek539/mac-claude-skydive && cd mac-claude-skydive && ./setup.sh`
 1. **Claude Code signed in.** If `claude` works in your terminal, you're set. The API backend needs `ANTHROPIC_API_KEY` instead.
 2. **Permissions.** Open System Settings → Privacy & Security and allow the app you run the agent from (Terminal.app is recommended) under each of these: **Microphone**, **Screen Recording**, **Accessibility** and **Input Monitoring**. Then quit and reopen that app.
 3. **Run it.** `./run.sh`. The first run downloads the speech model (about 1.6 GB, once).
@@ -107,6 +107,7 @@ If you already use Claude Code, paste the prompt from [SETUP_PROMPT.md](SETUP_PR
 
 ## Files
 
+- `SETUP_PROMPT.md`: a single prompt to paste into Claude Code that does the whole setup for you
 - `setup.sh`: one-time install (checks requirements, creates .venv, installs dependencies)
 
 - `main.py`: talk key, Esc-Esc stop, interrupt handling, permission check
