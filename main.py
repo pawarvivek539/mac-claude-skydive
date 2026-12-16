@@ -247,8 +247,17 @@ def main() -> None:
                     # Only a bare "start" wakes it: lyrics/chatter that merely begin with a
                     # start-like word must not slip a command through while paused.
                     wake = next((s for s in START_WORDS if w == s), None)
+                    if wake is None and len(w.split()) <= 3 and re.search(
+                            r"\b(start|resume|wake up)\b", w):  # "okay start", "start now", "start it"
+                        print(f"\n🎙  {text}  (wake)")
+                        hf["paused"] = False
+                        chime("Tink")
+                        say("I'm listening.")
+                        return
                     if wake is None:
+                        print(f"\n·  (ignored while paused) {text}")
                         return  # everything else is ignored while paused
+                    print(f"\n🎙  {text}  (wake)")
                     hf["paused"] = False
                     chime("Tink")
                     rest = text.split(None, len(wake.split()))[len(wake.split()):]  # "start, open Safari"
@@ -355,6 +364,7 @@ def main() -> None:
                         chime("Pop")
                         say("Paused. I'm listening.", "stopped")
                         return
+                    print(f"\n🎙  {text}  (pause)")
                     hf["paused"] = True  # idle "pause" = stop listening until "start"
                     chime("Pop")
                     say("Paused. Say start when you need me.", "stopped")
