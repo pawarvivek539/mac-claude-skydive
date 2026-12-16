@@ -1,0 +1,11 @@
+anthropic>=1.0
+mss
+pillow
+numpy
+pyautogui
+pynput>=1.8
+sounddevice
+mlx-whisper
+pyobjc-framework-Quartz
+pyobjc-framework-ApplicationServices
+mcp>=1.2

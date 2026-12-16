@@ -1,0 +1,87 @@
+# Mac voice agent
+
+Hold **Right Option (⌥)**, say what you want, and release the key. The agent then does it on your Mac: it opens apps, clicks, types, fills in forms and moves between apps. When it's done, it speaks a one-line reply.
+
+| Control | What it does |
+|---|---|
+| Just talk (hands-free, on by default) | It hears you when you stop speaking. Say **pause** to make it stop listening, **start** to wake it, **stop** to cancel the current task. |
+| Hold Right ⌥ | Talk. Release to send. |
+| Hold Right ⌥ while it's working | Interrupt it and give a new instruction ("no, use Chrome"). |
+| Esc Esc | Stop. |
+| Say "reset" | Forget the conversation and start fresh. |
+| Mouse into a screen corner | Hard-stops the current mouse or keyboard action. |
+| Ctrl+C | Quit. |
+
+## On-screen overlay
+
+A transparent layer on top of every app shows what the agent is doing. It never takes keyboard focus or blocks your clicks. It's also hidden from the agent's own screenshots, so Claude never confuses its drawings with your apps.
+
+- **Status bar** at the top of the screen. It shows a colored dot plus what's happening: Listening… (red), your words while it thinks (purple), each action as it runs ("Typing “weather Pune”", "Running open -a Safari") (blue), and the spoken reply (green).
+- **Glowing border** around the screen while the agent is in control.
+- **Click ripple and ring** wherever it clicks, drags or scrolls.
+- **Drawings that teach.** Ask "where's the Wi-Fi setting?" or "show me how to make a pivot table". Claude circles the button, draws arrows, boxes regions and labels steps, instead of doing the task for you. You can also ask for a color ("circle it in green"). Drawings stay for about 20 seconds and clear when you give the next command.
+
+Turn it off with `--no-overlay`.
+
+## How it connects to Claude
+
+By default the agent runs on **the Claude Code login you already have**, so you need no API key. It keeps one headless Claude Code session running and sends each command into it. That session gets only the agent's Mac tools, the Bash tool, and a short voice-agent prompt. Your own Claude Code settings, plugins, MCP servers and CLAUDE.md files stay out of it. Usage counts against your Claude Code plan.
+
+| Backend | Use when | Flag |
+|---|---|---|
+| Claude Code login | You use Claude Code (Pro, Max, Team or Enterprise). This is the default. | `--backend claude-code` |
+| Anthropic API key | You have an API key and want fast mode and the native computer-use tool | `--backend api` |
+
+## Setup (once)
+
+1. **Claude Code signed in.** If `claude` works in your terminal, you're set. The API backend needs `ANTHROPIC_API_KEY` instead.
+2. **Permissions.** Open System Settings → Privacy & Security and allow the app you run the agent from (Terminal.app is recommended) under each of these: **Microphone**, **Screen Recording**, **Accessibility** and **Input Monitoring**. Then quit and reopen that app.
+3. **Run it.** `./run.sh`. The first run downloads the speech model (about 1.6 GB, once).
+
+## Options
+
+```
+./run.sh --text            # type commands instead of speaking
+./run.sh --model sonnet    # Claude Code backend: pick a model (default: your Claude Code default)
+./run.sh --backend api     # use an Anthropic API key instead of your Claude Code login
+./run.sh --no-fast         # API backend: standard speed, half the price, slower
+./run.sh --effort medium   # more careful on hard multi-step tasks
+./run.sh --lang auto       # detect the spoken language (Hindi and others)
+./run.sh --ptt cmd_r       # use Right ⌘ as the talk key
+./run.sh --mute            # don't speak replies
+./run.sh --no-overlay      # no status bar, ripples or drawings
+```
+
+## Why it's fast
+
+- **Speech to text runs on your Mac.** Whisper large-v3-turbo runs on Apple Silicon through MLX. A short command takes well under a second.
+- **Commands before clicks.** The agent prefers `run_shell` and `run_applescript`, for example `open -a Safari`, AppleScript for tabs and Notes, and `mdfind` to search files. Each of these is much faster than finding a button on screen and clicking it. It falls back to screenshots and clicks only for what scripts can't reach.
+- **Low effort by default,** so Claude takes fewer, more decisive steps. With the API backend, Claude Opus 5.5 also runs in fast mode (`speed="fast"`, up to about 2.5× faster output) and switches to standard speed on its own if fast mode hits its rate limit.
+- **One warm session.** The Claude Code backend starts once, so a command doesn't wait about 2 s for startup. Its action tools take `screenshot_after`, so Claude can act and look in one round trip.
+- **Small screenshots, several actions per turn.** Screenshots are 1280-px JPEGs, about 80 KB each. One model turn can carry several actions (click, type, Return).
+- **Lean context.** With the API backend, prompt caching covers the tools, the system prompt and the history, and the API clears old screenshots on its side.
+
+## Safety
+
+- **Confirm dialog.** Before anything irreversible or outward-facing (send, post, submit, delete), the agent shows a native dialog. Cancel is the default button and also the answer if you don't respond.
+- **Risky commands.** Shell commands like `rm`, `mv`, `kill`, `git push` and pipe-to-shell need your OK, and so do AppleScripts that delete, send or run shell commands. With the Claude Code backend, a hook shows the dialog; `sudo`, `dd`, `diskutil`, `shutdown` and `reboot` are blocked outright.
+- **Money and passwords.** The agent never moves money or buys anything. It stops and asks you to enter passwords and 2FA codes yourself.
+- **Your real Mac.** The agent works on your actual computer, not a sandbox. Watch it on anything important. Text on web pages and in emails can try to steer it.
+
+## Costs
+
+- **Claude Code backend:** usage comes out of your Claude Code plan's limits, with no separate bill.
+- **API backend:** each step sends a screenshot (about 1,400 image tokens) plus the history, with most of it served from cache. Fast mode costs 2× the standard Opus 5.5 rates ($8 / $40 per million input / output tokens vs $4 / $20). Use `--no-fast` to halve that.
+
+## Files
+
+- `main.py`: talk key, Esc-Esc stop, interrupt handling, permission check
+- `voice.py`: microphone recording, mlx-whisper speech to text, spoken replies with `say`
+- `cc_brain.py`: Claude Code backend (one warm headless session; resumes after an interrupt)
+- `mac_mcp.py`: MCP server with the Mac tools that Claude Code calls (screenshot, click, type, annotate…)
+- `confirm_hook.py`: Claude Code hook that shows the confirm dialog for risky shell commands
+- `brain.py`: API backend (agent loop, native computer-use tool, fallbacks)
+- `safety.py`: which commands need a yes, and the dialog
+- `overlay.py`: the overlay window (a separate process, so it can't freeze the agent)
+- `overlay_client.py`: sends drawing commands to the overlay
+- `computer.py`: screenshots, coordinate scaling (Retina → screenshot → points), mouse and keyboard
