@@ -51,6 +51,10 @@ By default the agent runs on **the Claude Code login you already have**, so you 
 - [Claude Code](https://claude.com/claude-code) CLI, signed in (or an `ANTHROPIC_API_KEY` for the API backend)
 - About 2 GB of free disk space for the Whisper speech model
 
+## Fastest setup: let Claude Code do it
+
+If you already use Claude Code, paste the prompt from [SETUP_PROMPT.md](SETUP_PROMPT.md) into it. Claude Code checks your Mac, clones the repo, installs everything, runs the tests and walks you through the four permissions.
+
 ## Setup (once)
 
 0. **Install.** `git clone https://github.com/pawarvivek539/mac-claude-skydive && cd mac-claude-skydive && ./setup.sh`
