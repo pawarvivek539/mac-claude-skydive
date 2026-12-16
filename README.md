@@ -116,6 +116,14 @@ By default the agent runs on **the Claude Code login you already have**, so you 
 - `overlay_client.py`: sends drawing commands to the overlay
 - `computer.py`: screenshots, coordinate scaling (Retina → screenshot → points), mouse and keyboard
 
+## Tests
+
+```
+.venv/bin/python -m pip install pytest && .venv/bin/python -m pytest -q tests
+```
+
+The smoke tests need no mic, screen or Claude. CI runs them on every push.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
