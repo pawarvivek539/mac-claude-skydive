@@ -10,7 +10,7 @@
 
 <p align="center"><img src="docs/demo.gif" width="800" alt="Mac Claude Skydive demo: a spoken command makes Claude draw a cat in a paint app, draw and label a neuron diagram, and write binary search in VS Code"></p>
 
-<p align="center"><a href="https://github.com/pawarvivek539/mac-claude-skydive/releases/download/v1.0.0/Mac_Claude_Skydive_Demo.mp4"><img src="docs/demo-thumbnail.jpg" width="800" alt="Watch the full 68-second demo video of Mac Claude Skydive"></a><br><sub>▶️ Click the thumbnail to watch the full 68-second demo video</sub></p>
+https://github.com/user-attachments/assets/b932d1c0-f081-4ecb-b01e-48db8505a79b
 
 <p align="center"><b>Spoken commands, zero keystrokes:</b> draw a cat, play a song on YouTube, explain a neuron with a diagram, write code in VS Code, draft an email (it asks before sending).<br>
 <a href="https://pawarvivek539.github.io/mac-claude-skydive/">Website</a> · <a href="#setup-once">Setup</a> · <a href="SETUP_PROMPT.md">One-prompt setup</a> · <a href="#faq">FAQ</a></p>
