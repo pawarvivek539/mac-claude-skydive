@@ -36,6 +36,27 @@ Turn it off with `--no-overlay`.
 - **Memory.** The conversation survives restarts for 2 hours (`~/.mac-voice-agent/last_session.json`). Say "reset" to start fresh.
 - **Drawing by hand.** Ask it to draw and it uses real pencil strokes (mouse drags), not pasted images, and colors shapes in with dense strokes instead of a leaky paint bucket. It works in any paint app; [Paintbrush](https://paintbrush.sourceforge.io) (`brew install --cask paintbrush`) gives the smoothest results.
 
+## Optional: obey only your voice
+
+With the mic always on, videos, music and other people can sound like commands. The voice lock fixes that: once you enroll your voice, speech that doesn't match it is dropped before it's transcribed. It's off until you set it up, and the voiceprint never leaves your Mac.
+
+```
+.venv/bin/pip install -r requirements-voice.txt   # once; adds PyTorch (~1 GB)
+.venv/bin/python speaker.py enroll                # read the lines shown, 45 s
+.venv/bin/python speaker.py test                  # say something; shows your match score
+```
+
+Then restart `./run.sh`; it prints `🔒 Voice lock on`. Ignored speech shows in the log as `not your voice, match 0.12`.
+
+| Setting | What it does |
+|---|---|
+| `VOICE_MATCH=0.2 ./run.sh` | Cutoff, default 0.25. Your voice usually scores 0.5 to 0.9 and other voices below 0.15; lower it if it ignores you. |
+| `./run.sh --no-voice-lock` (or `VOICE_LOCK=0`) | Obey any voice for this run, keeping the voiceprint. |
+| `.venv/bin/python speaker.py enroll` | Re-enroll, for example with a new mic or room. |
+| `.venv/bin/python speaker.py remove` | Delete the voiceprint; the lock is off. |
+
+Enroll at your usual distance from the Mac, in the room you use it in. The voiceprint and recording are stored in `~/.mac-voice-agent/voiceprint/`.
+
 ## How it connects to Claude
 
 By default the agent runs on **the Claude Code login you already have**, so you need no API key. It keeps one headless Claude Code session running and sends each command into it. That session gets only the agent's Mac tools, the Bash tool, and a short voice-agent prompt. Your own Claude Code settings, plugins, MCP servers and CLAUDE.md files stay out of it. Usage counts against your Claude Code plan.
@@ -75,6 +96,7 @@ If you already use Claude Code, paste the prompt from [SETUP_PROMPT.md](SETUP_PR
 ./run.sh --ptt cmd_r       # use Right ⌘ as the talk key
 ./run.sh --mute            # don't speak replies
 ./run.sh --no-overlay      # no status bar, ripples or drawings
+./run.sh --no-voice-lock   # obey any voice even if you enrolled yours (see "Optional: obey only your voice")
 ```
 
 ## Why it's fast
@@ -112,6 +134,7 @@ If you already use Claude Code, paste the prompt from [SETUP_PROMPT.md](SETUP_PR
 - `setup.sh`: one-time install (checks requirements, creates .venv, installs dependencies)
 
 - `main.py`: talk key, Esc-Esc stop, interrupt handling, permission check
+- `speaker.py`: optional voice lock (enroll, test or remove your voiceprint)
 - `voice.py`: microphone recording, mlx-whisper speech to text, spoken replies with `say`
 - `cc_brain.py`: Claude Code backend (one warm headless session; resumes after an interrupt)
 - `mac_mcp.py`: MCP server with the Mac tools that Claude Code calls (screenshot, click, type, annotate…)

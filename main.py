@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import queue
+import os
 import re
 import sys
 import threading
@@ -75,6 +76,8 @@ def main() -> None:
     ap.add_argument("--handsfree", action="store_true",
                     help="always listening: say 'pause' to stop listening, 'start' to resume")
     ap.add_argument("--mute", action="store_true", help="don't speak replies")
+    ap.add_argument("--no-voice-lock", action="store_true",
+                    help="hands-free: obey any voice even if a voiceprint is enrolled (see speaker.py)")
     ap.add_argument("--no-overlay", action="store_true", help="no on-screen status, ripples or drawings")
     args = ap.parse_args()
 
@@ -227,7 +230,31 @@ def main() -> None:
                         w = w[len(f):]
                 return w
 
+            # Optional voice lock: only once a voiceprint is enrolled (python speaker.py enroll).
+            gate = None
+            if not args.no_voice_lock and os.environ.get("VOICE_LOCK", "1") != "0":
+                from speaker import PRINT_PATH
+                if PRINT_PATH.exists():
+                    try:
+                        from speaker import SpeakerGate
+                        gate = SpeakerGate()
+                        print("🔒 Voice lock on: only your enrolled voice is obeyed.", flush=True)
+                    except ImportError:
+                        print("✗ Voice lock needs: pip install -r requirements-voice.txt "
+                              "(running without it).", flush=True)
+                    except Exception as e:  # never block the agent on this
+                        print(f"✗ Voice lock unavailable ({e}); running without it.", flush=True)
+
             def on_utterance(audio):
+                if gate is not None:
+                    try:
+                        ok, score = gate.is_owner(audio)
+                    except Exception as e:  # a failed check must not kill the listener
+                        print(f"\n·  (voice check failed: {e}; letting it through)")
+                        ok, score = True, 1.0
+                    if not ok:
+                        print(f"\n·  (ignored: not your voice, match {score:.2f})")
+                        return
                 text = transcriber.transcribe(audio)
                 if not text:
                     if not hf["paused"]:

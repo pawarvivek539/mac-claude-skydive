@@ -1,0 +1,5 @@
+# Optional: voice lock (obey only your voice). Large: installs PyTorch (~1 GB).
+# pip install -r requirements-voice.txt, then: python speaker.py enroll
+speechbrain==1.1.2
+torch==2.15.0
+torchaudio==2.11.1
