@@ -1,8 +1,32 @@
-# Mac Claude Skydive
+# Mac Claude Skydive: hands-free voice control for your Mac, powered by Claude
 
-A hands-free voice agent for macOS, powered by Claude. Just say what you want (or hold **Right Option (⌥)** to talk). The agent then does it on your Mac: it opens apps, clicks, types, fills in forms and moves between apps. When it's done, it speaks a one-line reply.
+[![CI](https://github.com/pawarvivek539/mac-claude-skydive/actions/workflows/ci.yml/badge.svg)](https://github.com/pawarvivek539/mac-claude-skydive/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-black?logo=apple)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue?logo=python&logoColor=white)
+![Runs on Claude Code](https://img.shields.io/badge/runs%20on-Claude%20Code-D97757)
+
+**Talk to your Mac and it does the work.** Mac Claude Skydive is a free, open-source voice assistant and AI agent for macOS. Say what you want and it opens apps, clicks, types, fills in forms, draws and writes code for you, then speaks a one-line reply. Speech to text runs on your Mac (Whisper on Apple Silicon through MLX), and by default it runs on your Claude Code login, so you need no API key.
+
+<p align="center"><img src="docs/demo.gif" width="800" alt="Mac Claude Skydive demo: a spoken command makes Claude draw a cat in a paint app, draw and label a neuron diagram, and write binary search in VS Code"></p>
+
+<p align="center"><b>Spoken commands, zero keystrokes:</b> draw a cat, play a song on YouTube, explain a neuron with a diagram, write code in VS Code, draft an email (it asks before sending).<br>
+<a href="https://pawarvivek539.github.io/mac-claude-skydive/">Website</a> · <a href="#setup-once">Setup</a> · <a href="SETUP_PROMPT.md">One-prompt setup</a> · <a href="#faq">FAQ</a></p>
+
+Just say what you want, or hold **Right Option (⌥)** to talk. It moves between apps on its own, and it works in any app, not only ones with an API.
 
 > Unofficial hobby project. Not affiliated with, or endorsed by, Anthropic or OpenAI.
+
+## What you can say
+
+- "Open Safari and search for flights to Goa next Friday"
+- "Draw a cat in Paintbrush"
+- "Explain what a neuron is, with a diagram"
+- "Open VS Code and write binary search in Python"
+- "Draft an email to my team about tomorrow's demo" (it never sends without your OK)
+- "Where's the Wi-Fi setting?" (it circles the button on screen instead of clicking it)
+
+## Controls
 
 | Control | What it does |
 |---|---|
@@ -152,6 +176,35 @@ If you already use Claude Code, paste the prompt from [SETUP_PROMPT.md](SETUP_PR
 ```
 
 The smoke tests need no mic, screen or Claude. CI runs them on every push.
+
+## FAQ
+
+**Is it free?**
+The code is free and open source (MIT). With the default backend it runs on your Claude Code login, so its usage counts against your Claude Code plan (Pro, Max, Team or Enterprise), with no separate bill. The optional API backend bills your Anthropic API key instead.
+
+**Do I need an Anthropic API key?**
+No. The default backend uses the Claude Code CLI you're already signed in to. An API key is only needed for `--backend api`.
+
+**Does it work on Intel Macs or Windows?**
+No. It needs macOS on Apple Silicon (M1 or later), because speech to text runs on the Mac through MLX.
+
+**Is my voice sent to the cloud?**
+No audio leaves your Mac: Whisper transcribes it locally. The transcribed text and screenshots of your screen are sent to Claude to decide each step. The optional voiceprint for the voice lock is stored only on your Mac.
+
+**Will it react to YouTube, music or other people talking?**
+Filler words and looping music transcripts are ignored. For full protection, enroll your voice once (about 45 s) and it drops any speech that doesn't match you. See [Optional: obey only your voice](#optional-obey-only-your-voice).
+
+**Will it send emails or delete files without asking?**
+No. Anything irreversible or outward-facing (send, post, submit, delete) shows a native confirm dialog first, with Cancel as the default. See [Safety](#safety).
+
+**Does it understand languages other than English?**
+Yes. Run `./run.sh --lang auto` to detect the spoken language (Hindi and others).
+
+**How is it different from Siri or macOS Voice Control?**
+Voice Control makes you name each click and keystroke. This agent takes a goal ("write binary search in VS Code"), plans the steps itself and carries them out across any app, using shell commands and AppleScript where it can and screen clicks where it must.
+
+**Can I try it without a microphone?**
+Yes: `./run.sh --text` lets you type commands instead.
 
 ## License
 

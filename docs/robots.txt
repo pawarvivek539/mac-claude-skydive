@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pawarvivek539.github.io/mac-claude-skydive/sitemap.xml

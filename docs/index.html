@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Claude Skydive: hands-free voice control for your Mac, powered by Claude</title>
+<meta name="description" content="Free, open-source voice assistant for macOS. Talk to your Mac and Claude opens apps, clicks, types, draws and writes code for you. Local Whisper speech to text, voice lock, no API key needed.">
+<meta name="keywords" content="voice control Mac, macOS voice assistant, Claude Code, AI agent, computer use, hands-free, speech to text, Whisper, MLX, Apple Silicon, open source">
+<link rel="canonical" href="https://pawarvivek539.github.io/mac-claude-skydive/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mac Claude Skydive: talk to your Mac, it does the rest">
+<meta property="og:description" content="Open-source, hands-free voice agent for macOS powered by Claude. It opens apps, clicks, types, draws and writes code while you just talk.">
+<meta property="og:url" content="https://pawarvivek539.github.io/mac-claude-skydive/">
+<meta property="og:image" content="https://pawarvivek539.github.io/mac-claude-skydive/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac Claude Skydive: talk to your Mac, it does the rest">
+<meta name="twitter:description" content="Open-source, hands-free voice agent for macOS powered by Claude.">
+<meta name="twitter:image" content="https://pawarvivek539.github.io/mac-claude-skydive/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mac Claude Skydive",
+  "description": "Hands-free voice agent for macOS powered by Claude: talk, and it opens apps, clicks, types, draws and writes code for you.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS (Apple Silicon)",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "codeRepository": "https://github.com/pawarvivek539/mac-claude-skydive",
+  "url": "https://pawarvivek539.github.io/mac-claude-skydive/",
+  "image": "https://pawarvivek539.github.io/mac-claude-skydive/og.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is Mac Claude Skydive free?", "acceptedAnswer": {"@type": "Answer", "text": "The code is free and open source (MIT). By default it runs on your Claude Code login, so usage counts against your Claude Code plan with no separate bill."}},
+    {"@type": "Question", "name": "Do I need an Anthropic API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. The default backend uses the Claude Code CLI you are already signed in to. An API key is only needed for the optional API backend."}},
+    {"@type": "Question", "name": "Does it work on Intel Macs or Windows?", "acceptedAnswer": {"@type": "Answer", "text": "No. It needs macOS on Apple Silicon (M1 or later), because speech to text runs on the Mac through MLX."}},
+    {"@type": "Question", "name": "Is my voice sent to the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "No audio leaves your Mac: Whisper transcribes it locally. The transcribed text and screenshots are sent to Claude to decide each step."}},
+    {"@type": "Question", "name": "Will it send emails or delete files without asking?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anything irreversible or outward-facing shows a native confirm dialog first, with Cancel as the default."}},
+    {"@type": "Question", "name": "How is it different from Siri or macOS Voice Control?", "acceptedAnswer": {"@type": "Answer", "text": "Voice Control makes you name each click and keystroke. This agent takes a goal, plans the steps itself and carries them out across any app."}}
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b0d12; --card:#151a24; --line:#262d3b; --text:#e8ecf2; --muted:#9aa6ba; --accent:#d97757; --accent2:#ffb27a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  a { color:var(--accent2); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 32px; text-align:center; background:radial-gradient(ellipse at 50% 0%, #2a1a14 0%, var(--bg) 70%); }
+  .kick { font:700 13px/1 ui-monospace, Menlo, monospace; letter-spacing:4px; color:var(--accent2); text-transform:uppercase; }
+  h1 { font-size:clamp(34px, 6vw, 60px); line-height:1.05; margin:18px 0 14px; letter-spacing:-0.02em; }
+  h1 em { font-family:"New York", Georgia, serif; font-weight:400; color:var(--accent2); }
+  .lead { max-width:720px; margin:0 auto; color:var(--muted); font-size:19px; }
+  .cta { margin:28px 0 8px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:12px; font-weight:700; text-decoration:none; }
+  .btn.primary { background:#238636; color:#fff; }
+  .btn.ghost { border:1.5px solid var(--line); color:var(--text); }
+  .demo { display:block; width:100%; max-width:880px; margin:28px auto 0; border-radius:14px; border:1px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  section { padding:56px 0 8px; }
+  h2 { font-size:30px; margin:0 0 20px; letter-spacing:-0.01em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
+  .card h3 { margin:0 0 6px; font-size:19px; }
+  .card p { margin:0; color:var(--muted); font-size:16px; }
+  ol.steps { padding-left:22px; } ol.steps li { margin:10px 0; }
+  code, pre { font-family:ui-monospace, Menlo, monospace; font-size:14px; }
+  pre { background:#0d1117; border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow-x:auto; color:#7ee787; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { color:var(--muted); margin:10px 0 2px; }
+  footer { padding:48px 0 60px; color:#6f7a8c; font-size:14px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kick">Open source · macOS · Claude Code</div>
+    <h1>Talk to your Mac. <em>It does the rest.</em></h1>
+    <p class="lead">Mac Claude Skydive is a free, hands-free voice agent for macOS powered by Claude. Say what you want and it opens apps, clicks, types, fills in forms, draws and writes code for you, then tells you what it did.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/pawarvivek539/mac-claude-skydive">View on GitHub</a>
+      <a class="btn ghost" href="#setup">Set it up in 4 steps</a>
+    </div>
+    <img class="demo" src="demo.gif" width="800" height="450" alt="Demo: a spoken command makes Claude draw a cat, draw and label a neuron diagram, and write binary search in VS Code on a Mac">
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>🎙️ Hands-free voice control</h3><p>No button to hold and no wake word by default. Just talk; it acts when you stop speaking.</p></div>
+      <div class="card"><h3>🔒 Obeys only your voice</h3><p>Enroll once in about 45 s and speech from TV, music or other people is ignored. The voiceprint never leaves your Mac.</p></div>
+      <div class="card"><h3>🖥️ Works in any app</h3><p>Shell commands and AppleScript where they're fastest, screenshots and clicks where they're needed.</p></div>
+      <div class="card"><h3>⚡ Local speech to text</h3><p>Whisper large-v3-turbo runs on Apple Silicon through MLX. A short command is transcribed in well under a second.</p></div>
+      <div class="card"><h3>🖍️ Teaches on screen</h3><p>Ask "where's the Wi-Fi setting?" and it circles the button, draws arrows and labels steps instead of clicking for you.</p></div>
+      <div class="card"><h3>✋ Safe by default</h3><p>Send, post, submit and delete need your OK in a native dialog. It never moves money or types your passwords.</p></div>
+    </div>
+  </section>
+
+  <section id="setup">
+    <h2>Set it up in 4 steps</h2>
+    <p>Needs a Mac with Apple Silicon (M1 or later), Python 3.11+ and <a href="https://claude.com/claude-code">Claude Code</a>. No API key: it runs on your Claude Code login.</p>
+    <ol class="steps">
+      <li><b>Clone and install</b>
+        <pre>git clone https://github.com/pawarvivek539/mac-claude-skydive
+cd mac-claude-skydive &amp;&amp; ./setup.sh</pre></li>
+      <li><b>Sign in to Claude Code.</b> If <code>claude</code> works in your terminal, you're set.</li>
+      <li><b>Allow Terminal</b> in System Settings → Privacy &amp; Security: Microphone, Screen Recording, Accessibility and Input Monitoring. Then reopen Terminal.</li>
+      <li><b>Run it and just talk:</b> <code>./run.sh</code></li>
+    </ol>
+    <p>Lazy way: paste <a href="https://github.com/pawarvivek539/mac-claude-skydive/blob/main/SETUP_PROMPT.md">SETUP_PROMPT.md</a> into Claude Code and it does the setup for you.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Is it free?</summary><p>The code is free and open source (MIT). By default it runs on your Claude Code login, so usage counts against your Claude Code plan (Pro, Max, Team or Enterprise) with no separate bill.</p></details>
+    <details><summary>Do I need an Anthropic API key?</summary><p>No. The default backend uses the Claude Code CLI you're already signed in to. An API key is only needed for the optional API backend.</p></details>
+    <details><summary>Does it work on Intel Macs or Windows?</summary><p>No. It needs macOS on Apple Silicon (M1 or later), because speech to text runs on the Mac through MLX.</p></details>
+    <details><summary>Is my voice sent to the cloud?</summary><p>No audio leaves your Mac: Whisper transcribes it locally. The transcribed text and screenshots of your screen are sent to Claude to decide each step.</p></details>
+    <details><summary>Will it send emails or delete files without asking?</summary><p>No. Anything irreversible or outward-facing shows a native confirm dialog first, with Cancel as the default.</p></details>
+    <details><summary>How is it different from Siri or macOS Voice Control?</summary><p>Voice Control makes you name each click and keystroke. This agent takes a goal ("write binary search in VS Code"), plans the steps itself and carries them out across any app.</p></details>
+    <details><summary>Does it understand Hindi or other languages?</summary><p>Yes. Run <code>./run.sh --lang auto</code> to detect the spoken language.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/pawarvivek539/mac-claude-skydive">github.com/pawarvivek539/mac-claude-skydive</a> · MIT license</p>
+  <p>Unofficial hobby project. Not affiliated with, or endorsed by, Anthropic or OpenAI.</p>
+</footer>
+</body>
+</html>
