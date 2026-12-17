@@ -8,7 +8,7 @@
 
 **Talk to your Mac and it does the work.** Mac Claude Skydive is a free, open-source voice assistant and AI agent for macOS. Say what you want and it opens apps, clicks, types, fills in forms, draws and writes code for you, then speaks a one-line reply. Speech to text runs on your Mac (Whisper on Apple Silicon through MLX), and by default it runs on your Claude Code login, so you need no API key.
 
-<p align="center"><img src="docs/demo.gif" width="800" alt="Mac Claude Skydive demo: a spoken command makes Claude draw a cat in a paint app, draw and label a neuron diagram, and write binary search in VS Code"></p>
+<p align="center"><img src="docs/demo-thumbnail.jpg" width="800" alt="Mac Claude Skydive: controlling my Mac without my hands"></p>
 
 https://github.com/user-attachments/assets/b932d1c0-f081-4ecb-b01e-48db8505a79b
 
