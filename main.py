@@ -355,7 +355,9 @@ def main() -> None:
                 last = words(([p for p in re.split(r"[.!?]+", text) if p.strip()] or [text])[-1])
                 if (short_pause(w) or short_pause(last)
                         or w.split()[-1] in ("pause", "pod", "pots")  # "...noise... pause"
-                        or re.search(r"\b(don'?t|do not|stop) listen", w)):
+                        # "don't listen" only as a short phrase: "...if others talk, don't
+                        # listen to them" inside a longer request is not a pause.
+                        or (len(w.split()) <= 5 and re.search(r"\b(don'?t|do not|stop) listen", w))):
                     # bare "pause", "pause for a bit", "don't listen"; "pause the video" is a command
                     if busy():
                         # Mid-task "pause" = stop the work right there and listen for the
